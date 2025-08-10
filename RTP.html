@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RTP Live Grid 3×3</title>
+  <style>
+    body {
+      background-color: black;
+      color: white;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+    }
+
+    /* Grid 3 kolom */
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr); /* selalu 3 kolom */
+      gap: 20px;
+      max-width: 900px; /* pas untuk kotak sedang */
+      margin: auto;
+    }
+
+    .game-card {
+      background: #1e1e1e;
+      border-radius: 8px;
+      border-bottom: ;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease;
+      text-decoration: none;
+      color: white;
+    }
+    .game-card:hover {
+      transform: scale(1.05);
+    }
+
+    .game-image {
+      width: 100%;
+      height: 200px; /* seragam */
+      object-fit: cover;
+      border-bottom: 1px solid #333;
+    }
+
+    .game-info {
+      padding: 10px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .game-title {
+      font-weight: bold;
+      font-size: 16px;
+      margin-bottom: 6px;
+      line-height: 1.2;
+      height: 42px;
+      overflow: hidden;
+    }
+    .game-details {
+      font-size: 12px;
+      color: #aaa;
+      margin-bottom: 10px;
+      line-height: 1.2;
+      height: 65px;
+      overflow: hidden;
+    }
+    .rtp-level {
+      background-color: #00a651;
+      color: #fff;
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      align-self: flex-start;
+      width: max-content;
+      user-select: none;
+    }
+        .support-text {
+      font-size: 16px;
+      color: #ccc;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .button-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .button-grid button {
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .button-grid img {
+      width: 100%;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 10px;
+      transition: transform 0.2s ease;
+    }
+
+    .button-grid img {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid #ccc; /* Tambahkan border */
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.button-grid img:hover {
+  transform: scale(1.05);
+  border-color: #fff; /* Ubah warna border saat hover */
+}
+
+.button-grid {
+  position: relative;
+}
+
+.dot-indicator {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+  </style>
+</head>
+<body>
+
+
+
+<div class="text">
+  <h1>RTP LIVE</h1>
+  <h2 class="text2">Cair 88</h2>
+</div>
+
+
+
+
+
+
+  <div class="grid-container">
+    <!-- 9 kotak game -->
+    <a href="#" class="game-card"><img src="img/MahjongWays1.jpg" class="game-image"><div class="game-info"><div class="game-title">MAHJONG WAYS</div><div class="game-details">JAM GACOR<br>00:00 - 01:15<br>18% - 23%<br>3 Auto<br>31 Manual</div><div class="rtp-level">7.48%</div></div></a>
+    <a href="#" class="game-card"><img src="img/MahjongWays2.jpg" class="game-image"><div class="game-info"><div class="game-title">MAHJONG WAYS 2</div><div class="game-details">JAM GACOR<br>06:47 - 07:18<br>19% - 21%<br>4 Auto<br>31 Manual</div><div class="rtp-level">95.61%</div></div></a>
+    <a href="#" class="game-card"><img src="img/MahjongWins3.jpg" class="game-image"><div class="game-info"><div class="game-title">MAHJONG WINS 3</div><div class="game-details">JAM GACOR<br>04:01 - 05:34<br>14% - 18%<br>9 Auto<br>21 Manual</div><div class="rtp-level">95.04%</div></div></a>
+    <a href="#" class="game-card"><img src="img/Spaceman.jpg" class="game-image"><div class="game-info"><div class="game-title">SPACEMAN</div><div class="game-details">JAM GACOR<br>18:22 - 22:00<br>00:12 - 2:11</div><div class="rtp-level">78.49%</div></div></a>
+    <a href="#" class="game-card"><img src="img/Get Of Olympus.jpg" class="game-image"><div class="game-info"><div class="game-title">GET OF OLYMPUS</div><div class="game-details">JAM GACOR<br>01:00 - 02:00<br>15% - 20%<br>5 Auto<br>25 Manual</div><div class="rtp-level">83.12%</div></div></a>
+    <a href="#" class="game-card"><img src="img/WildBountyShowdown.jpg" class="game-image"><div class="game-info"><div class="game-title">WILD BOUNTY SHOWDOWN</div><div class="game-details">JAM GACOR<br>03:15 - 04:30<br>18% - 22%<br>4 Auto<br>28 Manual</div><div class="rtp-level">96.78%</div></div></a>
+    <a href="#" class="game-card"><img src="img/Sweet Bonanza.jpg" class="game-image"><div class="game-info"><div class="game-title">SWEET BONANZA</div><div class="game-details">JAM GACOR<br>05:45 - 06:30<br>17% - 19%<br>3 Auto<br>20 Manual</div><div class="rtp-level">95.88%</div></div></a>
+    <a href="#" class="game-card"><img src="img/astec.jpg" class="game-image"><div class="game-info"><div class="game-title">GAME 8</div><div class="game-details">JAM GACOR<br>07:10 - 08:00<br>20% - 24%<br>6 Auto<br>29 Manual</div><div class="rtp-level">97.12%</div></div></a>
+    <a href="#" class="game-card"><img src="img/wild-bandito.jpg" class="game-image"><div class="game-info"><div class="game-title">WILD BANDITO</div></div><div class="game-details">JAM GACOR<br>08:00 - 09:00<br>16% - 21%<br>7 Auto<br>26 Manual</div><div class="rtp-level">94.56%</div></div></a>
+  </div>
+  
+
+<div class="button-grid">
+  <button onclick="window.location.href='https://t.me/LilisBighot'" style="position: relative;">
+    <span class="dot-indicator" style="background-color: green;"></span>
+    <img src="Tele.jpg" alt="Game 1" />
+  </button>
+  <button onclick="window.location.href='https://www.youtube.com'" style="position: relative;">
+    <span class="dot-indicator" style="background-color: green;"></span>
+    <img src="Wa.jpg" alt="Game 2" />
+  </button>
+  <button onclick="window.location.href='https://www.youtube.com'" style="position: relative;">
+    <span class="dot-indicator" style="background-color: green;"></span>
+    <img src="Ig.jpg" alt="Game 3" />
+  </button>
+  <button onclick="window.location.href='https://www.youtube.com'" style="position: relative;">
+    <span class="dot-indicator" style="background-color: red;"></span>
+    <img src="LiveChat.jpg" alt="Game 4" />
+  </button>
+</div>
+<!-- Script ubah warna persentase -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      document.querySelectorAll(".rtp-level").forEach(function (el) {
+        let value = parseFloat(el.textContent.replace("%", ""));
+        if (value < 50) {
+          el.style.backgroundColor = "#e74c3c";
+        } else {
+          el.style.backgroundColor = "#00a651";
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cari88 | Akun</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #111;
+      color: #eee;
+      font-family: 'Arial', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    
+.logo {
+  width: 200px;
+  border-bottom: 0px;
+}
+
+    /* Banner berjalan */
+    .running-text {
+      background: #1a1a1a;
+      color: #fff;
+      padding: 8px 0;
+      border-bottom: 2px solid purple;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .running-text span {
+      display: inline-block;
+      padding-left: 10%;
+      white-space: nowrap;
+      animation: scrollText 15s linear infinite;
+    }
+
+    @keyframes scrollText {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Container utama */
+    .main-content {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    /* Kotak akun */
+    .akun-box {
+  background: #1a1a1a;
+  padding: 25px;
+  border-radius: 12px;
+  max-width: 400px;
+  width: 100%;
+  border: 1px solid #333;
+  box-shadow: 0px 0px 50px #d3d;
+  animation: fadeIn 0.5s ease-in-out;
+
+  margin-top: -410px; /* geser ke atas 30px */
+}
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-weight: normal;
+      color: #fff;
+    }
+
+    p {
+      margin: 12px 0;
+      font-size: 15px;
+      border-bottom: 1px solid #333;
+      padding-bottom: 5px;
+    }
+
+    .label {
+      display: inline-block;
+      width: 130px;
+      color: #aaa;
+    }
+
+    .value {
+      color: #4caf50;
+    }
+
+    .logout-btn {
+      display: block;
+      margin: 30px auto 10px;
+      padding: 12px 25px;
+      background-color: #e53935;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .logout-btn:hover {
+      background-color: #c62828;
+    }
+
+    /* Tombol tambahan */
+    .extra-buttons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .extra-buttons button {
+      padding: 10px;
+      font-size: 14px;
+      border-radius: 6px;
+      border: none;
+      background-color: #6a1b9a;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .extra-buttons button:hover {
+      background-color: #8e24aa;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      height: 70px;
+      background-color: #6a1b9a;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .bottom-nav a {
+      text-align: center;
+      color: white;
+      text-decoration: none;
+      font-size: 12px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 0;
+    }
+
+    .bottom-nav a:hover {
+      background-color: #7e3ab9;
+    }
+
+    .bottom-nav img {
+      width: 24px;
+      height: 24px;
+      margin-bottom: 4px;
+    }
+    
+
+    /* Animasi masuk */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+    <img src="logo.png" alt="Logo" class="logo" />
+    <div style="width: 5px;"></div>
+  <!-- Banner berjalan -->
+  <div class="running-text">
+    <span>🎉 Selamat datang di Cari88! Jangan lupa klaim bonus harian Anda! 🎁 | 🎮 Mainkan game terbaru dan menangkan jackpot besar hari ini! 💰</span>
+  </div>
+
+  <!-- Konten utama -->
+  <div class="main-content">
+    <div class="akun-box">
+      <h2>👤 Akun Anda</h2>
+      <p><span class="label">Username:</span> <span class="value" id="akun-username">...</span></p>
+      <p><span class="label">Saldo:</span> <span class="value">Rp <span id="akun-saldo">0</span></span></p>
+      <p><span class="label">Nama Bank:</span> <span class="value" id="akun-bank">-</span></p>
+      <p><span class="label">Nama Rekening:</span> <span class="value" id="akun-nama-rekening">-</span></p>
+      <p><span class="label">Nomor Rekening:</span> <span class="value" id="akun-rekening">-</span></p>
+      <p><span class="label">Email:</span> <span class="value" id="akun-email">-</span></p>
+      
+      <div class="extra-buttons">
+        <button onclick="window.location.href='Deposit.html'">Deposit</button>
+        <button onclick="window.location.href='Withdraw.html'">Withdraw</button>
+      </div>
+
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <div class="bottom-nav">
+    <a href="ui.html">
+      <img src="https://img.icons8.com/ios-filled/50/ffffff/home.png" alt="Home">
+      <span>Home</span>
+    </a>
+    <a href="Deposit.html">
+      <img src="https://img.icons8.com/ios-filled/50/ffffff/money.png" alt="Deposit">
+      <span>Deposit</span>
+    </a>
+    <a href="Live Chat.html">
+      <img src="https://img.icons8.com/ios-filled/50/ffffff/chat.png" alt="Live Chat">
+      <span>Live Chat</span>
+    </a>
+    <a href="Akun.html">
+      <img src="https://img.icons8.com/ios-filled/50/ffffff/user.png" alt="Akun">
+      <span>Akun</span>
+    </a>
+  </div>
+
+  <script>
+    const user = localStorage.getItem("loginSekarang");
+    if (!user) {
+      alert("Silakan login / Masuk untuk melanjutkan.");
+      window.location.href = "Daftar.html";
+    }
+
+    const akunData = localStorage.getItem("akun_" + user);
+    if (akunData) {
+      const akun = JSON.parse(akunData);
+      document.getElementById("akun-username").innerText = akun.username || "-";
+      document.getElementById("akun-bank").innerText = akun.bank || "-";
+      document.getElementById("akun-rekening").innerText = akun.nomorRekening || "-";
+      document.getElementById("akun-nama-rekening").innerText = akun.namaRekening || "-";
+      document.getElementById("akun-email").innerText = akun.email || "-";
+    } else {
+      alert("Data akun tidak ditemukan.");
+    }
+
+    const saldo = localStorage.getItem("saldo_" + user) || "0";
+    document.getElementById("akun-saldo").innerText = parseInt(saldo).toLocaleString("id-ID");
+
+    function logout() {
+      localStorage.removeItem("loginSekarang");
+      window.location.href = "Masuk.html";
+    }
+  </script>
+
+</body>
+</html>

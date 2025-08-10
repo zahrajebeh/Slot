@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Beranda</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: sans-serif;
+      background: #000;
+      color: white;
+    }
+
+    /* Top Navigation Bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #222;
+      padding: 10px 20px;
+    }
+
+    /* Logo */
+    .logo {
+      position: center;
+      top: 10px;
+      left: 50%;
+      transform: translateX(9%);
+      height: 50px;
+      cursor: pointer;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      height: 70px;
+      background-color: #6a1b9a;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 998;
+    }
+    .bottom-nav a {
+      text-align: center;
+      color: white;
+      text-decoration: none;
+      font-size: 12px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 0;
+    }
+    .bottom-nav a:hover {
+      background-color: #7e3ab9;
+    }
+    .bottom-nav img {
+      width: 24px;
+      height: 24px;
+      margin-bottom: 4px;
+    }
+
+    main {
+      padding: 20px;
+      margin-bottom: 80px;
+    }
+
+    /* Nominal */
+    .nominal-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      width: 90%;
+      max-width: 600px;
+      margin: 40px auto 20px auto;
+      border-left: 10px;
+    }
+    .nominal-option {
+      background-color: #222;
+      border-radius: 10px;
+      padding: 30px;
+      text-align: center;
+      cursor: pointer;
+      border: 2px solid transparent;
+      border-color: #222;
+      transition: 0.3s;
+      font-size: 14px;
+
+    }
+    .nominal-option.selected {
+      border-color: #222;
+      background-color: #222;
+    }
+
+    /* Input */
+    .input-container {
+      width: 90%;
+      max-width: 600px;
+      margin: auto;
+    }
+    label {
+      font-size: 16px;
+      display: block;
+      margin-bottom: 6px;
+    }
+    input[type="number"] {
+      width: 100%;
+      padding: 6px 10px;
+      font-size: 14px;
+      border: 2px solid #fff;
+      border-radius: 6px;
+      background-color: #111;
+      color: #fff;
+    }
+    input[type="number"]::placeholder {
+      color: #888;
+    }
+    .btn-lanjut {
+      margin-top: 15px;
+      padding: 15px 210px;
+      background-color: green;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+        .btn-lanjut1 {
+      margin-top: 15px;
+      padding: 15px 90px;
+      background-color: red;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    /* Container notifikasi di kanan atas */
+    .notif-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 9999;
+    }
+
+    /* Notifikasi */
+    .notification {
+      background-color: #4caf50;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 5px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      min-width: 200px;
+      animation: slideIn 0.4s ease, fadeOut 0.3s ease 2.7s forwards;
+    }
+    .notification.error {
+      background-color: #f44336;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(100%); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeOut {
+      from { opacity: 1; transform: translateX(0); }
+      to { opacity: 0; transform: translateX(100%); }
+    }
+    
+     .info-card {
+      background: #111;
+      padding: 12px 15px;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    .username {
+      font-size: 12px;
+      font-weight: 500;
+      text-align: center;
+      margin-bottom: 5px;
+    }
+
+    .saldo-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .saldo {
+      font-size: 14px;
+      font-weight: bold;
+      color: #4caf50;
+    }
+
+    .refresh-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .refresh-icon {
+      width: 18px;
+      height: 18px;
+      fill: white;
+      transition: transform 0.3s ease;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="menu-icon" id="menuBtn">
+      <div></div><div></div><div></div>
+    </div>
+    <img src="logo.png" alt="Logo" class="logo" />
+    <div style="width: 30px;"></div>
+  </div>
+        <div class="info-card">
+        <div class="username">Username: <span id="username">...</span></div>
+        <div class="saldo-row">
+          <div class="saldo">Balance: Rp <span id="saldo">0</span></div>
+          <button class="refresh-btn" onclick="refreshSaldo()" title="Refresh Saldo">
+            <svg class="refresh-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M17.65 6.35a7.95 7.95 0 0 0-11.3 0l-1.05-1.05a.5.5 0 0 0-.85.35v4.79c0 .28.22.5.5.5h4.79a.5.5 0 0 0 .35-.85L8.3 8.7a5.96 5.96 0 0 1 8.45 0 6 6 0 0 1 0 8.48 5.96 5.96 0 0 1-8.45 0 .75.75 0 0 0-1.06 1.06 7.47 7.47 0 0 0 10.57 0 7.5 7.5 0 0 0 0-10.6z" fill="#ffffff"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  <!-- Nominal -->
+  <div class="nominal-container">
+    <div class="nominal-option" onclick="selectNominal(this)">50.000</div>
+    <div class="nominal-option" onclick="selectNominal(this)">100.000</div>
+    <div class="nominal-option" onclick="selectNominal(this)">150.000</div>
+    <div class="nominal-option" onclick="selectNominal(this)">200.000</div>
+    <div class="nominal-option" onclick="selectNominal(this)">250.000</div>
+    <div class="nominal-option" onclick="selectNominal(this)">300.000</div>
+    <div class="nominal-option" onclick="selectNominal(this)">500.000</div>
+    <div class="nominal-option" onclick="selectNominal(this)">1.000.000</div>
+    <div class="nominal-option" onclick="selectNominal(this)">1.500.000</div>
+  </div>
+
+
+
+  <!-- Input -->
+  <div class="input-container">
+    <label for="jumlah">Jumlah Withdraw</label>
+    <input type="number" id="jumlah" min="10000" placeholder="Minimal Withdraw 10.000" />
+    <button class="btn-lanjut" onclick="validateInput()">KIRIM</button>
+  </div>
+    <div style="background: #500; border-left: 100px; border: 2px solid red; padding: 15px; border-radius: 8px; width: 90%; max-width: 600px; text-align: center; color: white; margin-top: 20px;">
+      <h3 style="color: red; margin-bottom: 10px;">PERINGATAN</h3>
+    <span style="color: red;">Disclaimer
+    Pastikan untuk memasukan nominal/jumlah yang benar agar whitdraw dapat di proses.</span>
+    </div>
+  </main>
+  <!-- Notifikasi -->
+  <div class="notif-container" id="notif-container"></div>
+
+  <!-- Bottom Navigation -->
+  <div class="bottom-nav">
+    <a href="ui.html">
+      <img src="https://img.icons8.com/ios-filled/50/ffffff/home.png" alt="Home"> Home
+    </a>
+    <a href="Deposit.html">
+      <img src="https://img.icons8.com/ios-filled/50/ffffff/money.png" alt="Deposit"> Deposit
+    </a>
+    <a href="Live Chat.html">
+      <img src="https://img.icons8.com/ios-filled/50/ffffff/chat.png" alt="Chat">Live Chat
+    </a>
+    <a href="Akun.html">
+      <img src="https://img.icons8.com/ios-filled/50/ffffff/user.png" alt="Akun"> Akun
+    </a>
+  </div>
+  
+
+
+  <script>
+    function selectNominal(el) {
+      document.querySelectorAll('.nominal-option').forEach(opt => opt.classList.remove('selected'));
+      el.classList.add('selected');
+      let nominal = el.innerText.replace(/\./g, '');
+      document.getElementById("jumlah").value = nominal;
+    }
+
+    function showNotif(message, type = 'success') {
+      const container = document.getElementById('notif-container');
+
+      const notif = document.createElement('div');
+      notif.classList.add('notification');
+      if (type === 'error') notif.classList.add('error');
+      notif.textContent = message;
+
+      container.appendChild(notif);
+
+      setTimeout(() => {
+        notif.remove();
+      }, 3000);
+    }
+
+    function validateInput() {
+      const input = document.getElementById('jumlah');
+      const value = Number(input.value);
+
+      if (isNaN(value) || value < 50000) {
+        showNotif('Jumlah minimal withdraw adalah 50.000', 'error');
+        return;
+      }
+
+      showNotif('Sukses,harap tunggu beberapa saat', 'success');
+    }
+    
+        const user = localStorage.getItem("loginSekarang");
+    if (!user) {
+      alert("Silakan login terlebih dahulu.");
+      window.location.href = "Masuk.html";
+    }
+    document.getElementById("username").innerText = user;
+
+function showNotification(message) {
+    const container = document.getElementById('notificationContainer');
+    
+    // Cek jumlah notifikasi
+    if (container.children.length >= 10) {
+        return; // Stop jika sudah 10 notifikasi
+    }
+    
+    // Buat elemen notifikasi
+    const notif = document.createElement('div');
+    notif.classList.add('notification');
+    notif.textContent = message;
+    
+    // Masukkan ke container
+    container.appendChild(notif);
+    
+    // Hilangkan otomatis setelah 3 detik
+    setTimeout(() => {
+        notif.remove();
+    }, 3000);
+}
+
+    function refreshSaldo() {
+      const saldo = parseInt(localStorage.getItem("saldo_" + user)) || 0;
+      document.getElementById("saldo").innerText = saldo.toLocaleString("id-ID");
+    }
+
+
+
+    function topUp() {
+      window.location.href = "Deposit.html";
+    }
+
+    function logout() {
+      localStorage.removeItem("loginSekarang");
+      window.location.href = "Masuk.html";
+    }
+
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("open");
+    }
+
+    function goToPage(namaFile) {
+      window.location.href = namaFile;
+    }
+
+    function launchGame(fileName) {
+      window.location.href = fileName;
+    }
+
+    refreshSaldo();
+    
+    // Sidebar tampilkan username dan saldo
+document.getElementById("sidebar-username").innerText = user;
+document.getElementById("sidebar-saldo").innerText = (parseInt(localStorage.getItem("saldo_" + user)) || 0).toLocaleString("id-ID");
+
+function selectNominal(el) {
+  document.querySelectorAll('.nominal-option').forEach(opt => opt.classList.remove('selected'));
+  el.classList.add('selected');
+  let nominal = el.innerText.replace(/\./g, '');
+  document.getElementById("jumlah").value = nominal;
+}
+
+function showNotif(message, type = 'success') {
+  const container = document.getElementById('notif-container');
+
+  const notif = document.createElement('div');
+  notif.classList.add('notification');
+  if (type === 'error') notif.classList.add('error');
+  notif.textContent = message;
+
+  container.appendChild(notif);
+
+  setTimeout(() => {
+    notif.remove();
+  }, 3000);
+}
+
+function validateInput() {
+  const input = document.getElementById('jumlah');
+  const value = Number(input.value);
+
+  if (isNaN(value) || value < 50000) {
+    showNotif('Jumlah minimal withdraw adalah 50.000', 'error');
+    return;
+  }
+
+  const user = localStorage.getItem("loginSekarang");
+  let saldoSekarang = parseInt(localStorage.getItem("saldo_" + user)) || 0;
+
+  if (value > saldoSekarang) {
+    showNotif('Saldo tidak cukup untuk withdraw', 'error');
+    return;
+  }
+
+  // Kurangi saldo di localStorage
+  saldoSekarang -= value;
+  localStorage.setItem("saldo_" + user, saldoSekarang);
+
+  // Update tampilan saldo di halaman
+  document.getElementById("saldo").innerText = saldoSekarang.toLocaleString("id-ID");
+
+  showNotif('Withdraw berhasil, Tunggu beberapa saat.', 'success');
+}
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UI Pengguna - Slot</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #000;
+      color: #fff;
+      font-family: sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+      button {
+    padding: 10px 20px;
+    background: #00bcd4;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  button:hover {
+    background: #0097a7;
+  }
+
+  /* Container Notifikasi */
+  .notification-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 250px;
+    z-index: 9999;
+  }
+
+  /* Gaya Notifikasi */
+  .notification {
+    background:red;
+    color: white;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #222;
+      padding: 10px 20px;
+    }
+
+    .logo {
+      height: 50px;
+    }
+
+    .menu-icon {
+      cursor: pointer;
+      width: 30px;
+      height: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .menu-icon div {
+      height: 4px;
+      background: #fff;
+      border-radius: 2px;
+    }
+
+    main {
+      flex: 1;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+.slider {
+    position: none;
+    width: 260px;  /* ukuran banner YouTube */
+    max-width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 10px;
+  }
+.slider {
+  margin-top: 10px;
+  margin-bottom: -110px;
+}
+  .slides {
+    display: flex;
+    width: 100%;
+    height: 80%;
+    transition: transform 0.5s ease-in-out;
+  }
+
+  .slides img {
+    width: 10%;
+    height: 80%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+
+
+  /* Posisi default (horizontal) */
+  .prev { top: 50%; left: 10px; transform: translateY(-50%); }
+  .next { top: 50%; right: 10px; transform: translateY(-50%); }
+
+    .info-box {
+      width: 100%;
+      max-width: 500px;
+      margin-bottom: 20px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .btn-group button {
+      flex: 1;
+      background: #a846ff;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .info-card {
+      background: #111;
+      padding: 12px 15px;
+      border-radius: 10px;
+    }
+
+    .username {
+      font-size: 12px;
+      font-weight: 500;
+      text-align: center;
+      margin-bottom: 5px;
+    }
+
+    .saldo-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .saldo {
+      font-size: 14px;
+      font-weight: bold;
+      color: #4caf50;
+    }
+
+    .refresh-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .refresh-icon {
+      width: 18px;
+      height: 18px;
+      fill: white;
+      transition: transform 0.3s ease;
+    }
+
+    .refresh-btn:hover .refresh-icon {
+      transform: rotate(90deg);
+    }
+
+    .game-grid {
+      width: 100%;
+      max-width: 600px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .game-card {
+      background: #1c1c1c;
+      border-radius: 10px;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      transition: 0.3s;
+      border: 1px solid #333;
+      height: 190px;
+      cursor: pointer;
+    }
+
+    .game-card img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+    }
+
+    .game-card p {
+      margin: 5px 0;
+      font-size: 14px;
+    }
+
+    .play-button {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #4caf50;
+      border: none;
+      padding: 8px 12px;
+      color: #fff;
+      border-radius: 5px;
+      cursor: pointer;
+      display: none;
+      z-index: 2;
+    }
+
+    .game-card:hover .play-button {
+      display: block;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: -300px;
+      width: 300px;
+      height: 100%;
+      background: #333;
+      transition: right 0.3s ease;
+      padding: 20px;
+      box-sizing: border-box;
+      z-index: 999;
+    }
+
+    .sidebar.open {
+      right: 0;
+    }
+
+    .sidebar h1 {
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .grid div {
+      background: #444;
+      height: 60px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.3s;
+    }
+
+    .grid div:hover {
+      background: #666;
+    }
+
+    .close-btn {
+      font-size: 28px;
+      text-align: right;
+      cursor: pointer;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      height: 70px;
+      background-color: #6a1b9a;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .bottom-nav a {
+      text-align: center;
+      color: white;
+      text-decoration: none;
+      font-size: 12px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 0;
+    }
+
+    .bottom-nav a:hover {
+      background-color: #7e3ab9;
+    }
+
+    .bottom-nav img {
+      width: 24px;
+      height: 24px;
+      margin-bottom: 4px;
+    }
+    
+    .sidebar-user-info {
+  background: #222;
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-size: 14px;
+  color: #fff;
+  text-align: center;
+}
+
+<!-- Tambahkan ini di dalam <style> -->
+.horizontal-menu {
+  display: flex;
+  overflow-x: auto;
+  gap: 10px;
+  margin-bottom: 15px;
+  scrollbar-width: none;
+}
+.horizontal-menu::-webkit-scrollbar {
+  display: none;
+}
+.horizontal-menu button {
+  white-space: nowrap;
+  background: #333;
+  border: none;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.horizontal-menu button:hover {
+  background: #6a1b9a;
+}
+
+.horizontal-menu {
+  display: flex;
+  overflow-x: auto;
+  gap: 10px;
+  margin-bottom: 1px;
+  padding-bottom: 0px;
+  scrollbar-width: none; /* Firefox */
+  padding-top: 15px;
+  margin-top: 1px;
+}
+.horizontal-menu::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+.horizontal-menu button {
+  white-space: nowrap;
+  background: #333;
+  border: none;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.3s;
+  flex-shrink: 0;
+}
+.horizontal-menu button:hover {
+  background: #6a1b9a;
+}
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="menu-icon" onclick="toggleSidebar()">
+      <div></div><div></div><div></div>
+    </div>
+    <img src="logo.png" alt="Logo" class="logo" />
+    <div style="width: 30px;"></div>
+  </div>
+
+<!-- Menu Horizontal -->
+<div class="horizontal-menu">
+  <button onclick="goToPage('MT.html')">News</button>
+  <button onclick="goToPage('Slot.html')">Slots</button>
+  <button onclick="goToPage('MT.html')">Fishing</button>
+  <button onclick="goToPage('MT.html')">Arche</button>
+  <button onclick="goToPage('MT.html')">Olahraga</button>
+    <button onclick="goToPage('MT.html')">Togel</button>
+     <button onclick="goToPage('Syarat.html')">S&K
+</div>
+
+<div class="slider">
+  <div class="slides">
+    <img src="Banner1.jpg" alt="">
+  </div>
+</div>
+
+<style>
+.slider {
+  width: 100%;
+  overflow: hidden;
+}
+
+.slides {
+  display: flex;
+  animation: slide button;
+}
+
+.slides img {
+  width: 100%;
+  aspect-ratio: 2560 / 423; /* ukuran banner YouTube */
+  object-fit: cover;
+}
+
+@keyframes slide {
+  0%   { transform: translateX(0%); }
+  33%  { transform: translateX(-100%); }
+  66%  { transform: translateX(-200%); }
+  100% { transform: translateX(0%); }
+}
+</style>
+
+  <!-- Konten Utama -->
+  <main>
+    <div class="info-box">
+      <div class="btn-group">
+        <button onclick="topUp()">Deposit</button>
+        <button onclick="goToPage('transaksi.html')">Transaksi</button>
+      </div>
+
+      <div class="info-card">
+        <div class="username">Username: <span id="username">...</span></div>
+        <div class="saldo-row">
+          <div class="saldo">Balance: Rp <span id="saldo">0</span></div>
+          <button class="refresh-btn" onclick="refreshSaldo()" title="Refresh Saldo">
+            <svg class="refresh-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M17.65 6.35a7.95 7.95 0 0 0-11.3 0l-1.05-1.05a.5.5 0 0 0-.85.35v4.79c0 .28.22.5.5.5h4.79a.5.5 0 0 0 .35-.85L8.3 8.7a5.96 5.96 0 0 1 8.45 0 6 6 0 0 1 0 8.48 5.96 5.96 0 0 1-8.45 0 .75.75 0 0 0-1.06 1.06 7.47 7.47 0 0 0 10.57 0 7.5 7.5 0 0 0 0-10.6z" fill="#ffffff"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+<!-- HTML -->
+<div class="marquee-wrap">
+  <div class="marquee">
+    🎉 SELAMAT DATANG — PROMO HARI INI! — CLAIM BONUS SEKARANG — 🎉
+  </div>
+</div>
+
+<!-- CSS -->
+<style>
+:root{
+  --marquee-speed: 18s; /* ubah lebih kecil untuk lebih cepat */
+  --glow-color-1: #ff0057;
+  --glow-color-2: #00e5ff;
+  --glow-color-3: #7cff00;
+}
+
+/* Container */
+.marquee-wrap{
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  border-radius: 8px;
+  padding: 8px 0;
+  box-sizing: border-box;
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+/* Moving text */
+.marquee{
+  display: inline-block;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: 18px;
+  padding-left: 100%;
+  /* buat ruang awal supaya muncul dari kanan */
+  animation: move var(--marquee-speed) linear infinite;
+  background: linear-gradient(90deg, var(--glow-color-1), var(--glow-color-2), var(--glow-color-3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 10px rgba(255,0,85,0.18)) drop-shadow(0 0 6px rgba(0,229,255,0.12));
+}
+
+/* Buat agar warna gradient bergeser (RGB shift) */
+.marquee::after{
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+/* keyframes move (kanan → kiri) */
+@keyframes move{
+  0%   { transform: translateX(0%); }
+  100% { transform: translateX(-100%); }
+}
+
+/* responsif kecil */
+@media (max-width:600px){
+  .marquee{ font-size: 14px; --marquee-speed: 12s; }
+}
+</style>
+    <!-- Game Grid -->
+    <div class="game-grid">
+      <div class="game-card">
+        <img src="MahjongWays1.jpg" alt="Game 1">
+        <button class="play-button" onclick="launchGame('Game1.html')">Main</button>
+        <p>Mahjong Ways 1</p>
+      </div>
+      <div class="game-card">
+        <img src="MahjongWays2.jpg" alt="Game 2">
+        <button class="play-button" onclick="launchGame('Game1.html')">Main</button>
+        <p>Mahjong Ways 2</p>
+      </div>
+      <div class="game-card">
+        <img src="MahjongWins3.jpg" alt="Game 3">
+        <button class="play-button" onclick="launchGame('Game1.html')">Main</button>
+        <p>Mahjong Wins 3</p>
+      </div>
+      <div class="game-card">
+        <img src="Get Of Olympus.jpg" alt="Game 4">
+        <button class="play-button" onclick="launchGame('Game1.html')">Main</button>
+        <p>Get OF Olympus</p>
+      </div>
+      <div class="game-card">
+        <img src="WildBountyShowdown.jpg" alt="Game 5">
+        <button class="play-button" onclick="launchGame('Game1.html')">Main</button>
+        <p>Wild Bounty Showdown</p>
+      </div>
+      <div class="game-card">
+        <img src="Sweet Bonanza.jpg" alt="Game 6">
+        <button class="play-button" onclick="launchGame('Game1.html')">Main</button>
+        <p>Sweet Bonanza</p>
+      </div>
+            <div class="game-card">
+        <img src="Spaceman.jpg" alt="Game 6">
+        <button class="play-button" onclick="launchGame('Game1.html')">Main</button>
+        <p>Spaceman</p>
+      </div>
+            <div class="game-card">
+        <img src="astec.jpg" alt="Game 6">
+        <button class="play-button" onclick="launchGame('Game1.html')">Main</button>
+        <p>Treasures OF Aztec</p>
+      </div>
+            <div class="game-card">
+        <img src="wild-bandito.jpg" alt="Game 6">
+        <button class="play-button" onclick="launchGame('Game1.html')">Main</button>
+        <p>Wild Bandito</p>
+      </div>
+    </div>
+  </main>
+
+<div class="notification-container" id="notificationContainer"></div>
+
+  <!-- Sidebar -->
+<div class="sidebar" id="sidebar">
+  <div class="close-btn" onclick="toggleSidebar()">×</div>
+  
+  <!-- Info Pengguna di Sidebar -->
+  <div class="sidebar-user-info">
+    <p><strong>Username: <span id="sidebar-username">...</span></strong></p>
+    <p> Balance: Rp <span id="sidebar-saldo">0</span></p>
+  </div>
+
+  <h1>Selamat Datang</h1>
+    <div class="grid">
+      <div onclick="goToPage('RTP.html')">RTP</div>
+      <div onclick="showNotification('Deposit 20.000 pertama bisa di akses!')">FREE SPINS</div>
+      <div onclick="showNotification('Deposit minimal 50.000 agar bisa di akses!')">PROMO</div>
+      <div onclick="goToPage('Akun.html')">DOMPET</div>
+      <div onclick="goToPage('Akun.html')">PENGATURAN</div>
+      <div onclick="goToPage('Live Chat.html')">BANTUAN</div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <div class="bottom-nav">
+    <a href="ui.html"><img src="https://img.icons8.com/ios-filled/50/ffffff/home.png" alt="Home">Home</a>
+    <a href="Deposit.html"><img src="https://img.icons8.com/ios-filled/50/ffffff/money.png" alt="Deposit">Deposit</a>
+    <a href="Live Chat.html"><img src="https://img.icons8.com/ios-filled/50/ffffff/chat.png" alt="Live Chat">Live Chat</a>
+    <a href="Akun.html"><img src="https://img.icons8.com/ios-filled/50/ffffff/user.png" alt="Akun">Akun</a>
+  </div>
+
+  <script>
+    const user = localStorage.getItem("loginSekarang");
+    if (!user) {
+      alert("Silakan login terlebih dahulu.");
+      window.location.href = "Masuk.html";
+    }
+    document.getElementById("username").innerText = user;
+
+function showNotification(message) {
+    const container = document.getElementById('notificationContainer');
+    
+    // Cek jumlah notifikasi
+    if (container.children.length >= 10) {
+        return; // Stop jika sudah 10 notifikasi
+    }
+    
+    // Buat elemen notifikasi
+    const notif = document.createElement('div');
+    notif.classList.add('notification');
+    notif.textContent = message;
+    
+    // Masukkan ke container
+    container.appendChild(notif);
+    
+    // Hilangkan otomatis setelah 3 detik
+    setTimeout(() => {
+        notif.remove();
+    }, 3000);
+}
+
+    function refreshSaldo() {
+      const saldo = parseInt(localStorage.getItem("saldo_" + user)) || 0;
+      document.getElementById("saldo").innerText = saldo.toLocaleString("id-ID");
+    }
+
+
+
+    function topUp() {
+      window.location.href = "Deposit.html";
+    }
+
+    function logout() {
+      localStorage.removeItem("loginSekarang");
+      window.location.href = "Masuk.html";
+    }
+
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("open");
+    }
+
+    function goToPage(namaFile) {
+      window.location.href = namaFile;
+    }
+
+    function launchGame(fileName) {
+      window.location.href = fileName;
+    }
+
+    refreshSaldo();
+    
+    // Sidebar tampilkan username dan saldo
+document.getElementById("sidebar-username").innerText = user;
+document.getElementById("sidebar-saldo").innerText = (parseInt(localStorage.getItem("saldo_" + user)) || 0).toLocaleString("id-ID");
+  </script>
+</body>
+
+<!-- letakkan ini tepat sebelum </body> -->
+<footer class="credit-rgb">© 2014-2025 Cair88. Copyrights 18+</footer>
+
+<style>
+.credit-rgb{
+  width:100%;
+  text-align:center;
+  padding:10px 12px;
+  font-weight:700;
+  font-size:14px;
+  letter-spacing:0.4px;
+  background:transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  background-image: linear-gradient(90deg, #ff0044, #ffdd00, #00ff99, #00aaff, #ff0044);
+  filter: drop-shadow(0 4px 14px rgba(0,170,255,0.08)) drop-shadow(0 2px 6px rgba(255,0,68,0.06));
+  position: relative; /* ubah ke fixed jika mau selalu di bawah */
+}
+
+/* Optional: animasi gradient bergerak */
+.credit-rgb{
+  background-size: 300% 100%;
+  animation: rgb-shift 6s linear infinite;
+}
+@keyframes rgb-shift{
+  0%{ background-position: 0% 50%; }
+  50%{ background-position: 100% 50%; }
+  100%{ background-position: 0% 50%; }
+}
+
+/* Jika kamu pakai bottom-nav fixed, tambahkan margin agar tidak tertutup */
+body .credit-rgb { margin-bottom: 80px; }
+
+@media (max-width:600px){
+  .credit-rgb { font-size:12px; padding:8px 10px; }
+}
+</style>
+</html>
